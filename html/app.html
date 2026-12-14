@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Which Frank Lloyd Wright Building Are You? | Will Rogers</title>
+    <style>
+        :root {
+            --cherokee-red: #9A2A2A;
+            --cherokee-dark: #7A1F1F;
+            --deep-green: #243B31;
+            --moss-green: #385749;
+            --warm-tan: #F3ECE0;
+            --sand-card: #FAF6EE;
+            --sand-border: #CBB795;
+            --sand-accent: #E5D7BE;
+            --ink: #231F1B;
+            --ink-muted: #5A5248;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background-color: var(--warm-tan);
+            color: var(--ink);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Top Prairie horizontal nav bar */
+        .topbar {
+            background-color: var(--deep-green);
+            border-bottom: 4px solid var(--cherokee-red);
+            padding: 14px 24px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: #F6F0E4;
+            font-family: Georgia, "Times New Roman", Times, serif;
+            font-size: 1rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+        }
+
+        .brand-mark {
+            display: inline-block;
+            width: 14px;
+            height: 14px;
+            background-color: var(--cherokee-red);
+            border: 2px solid #E5D7BE;
+            flex-shrink: 0;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .nav-links a {
+            color: #F3ECE0;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.92rem;
+            letter-spacing: 0.03em;
+            padding-bottom: 2px;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .nav-links a:hover,
+        .nav-links a:focus-visible {
+            color: #FFFFFF;
+            border-bottom-color: var(--cherokee-red);
+            outline: none;
+        }
+
+        /* Main container */
+        main {
+            flex: 1;
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 36px 20px 48px;
+        }
+
+        /* Prairie School horizontal header */
+        .quiz-header {
+            text-align: left;
+            margin-bottom: 28px;
+        }
+
+        .eyebrow {
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--cherokee-red);
+            margin: 0 0 8px 0;
+        }
+
+        h1, h2, h3 {
+            font-family: Georgia, "Times New Roman", Times, serif;
+            color: var(--deep-green);
+            line-height: 1.2;
+        }
+
+        h1 {
+            margin: 0 0 12px 0;
+            font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+        }
+
+        .subtitle {
+            margin: 0;
+            color: var(--ink-muted);
+            font-size: 1rem;
+            max-width: 62ch;
+        }
+
+        /* Strong horizontal Prairie rule with geometric endcap */
+        .prairie-rule {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 20px 0 0;
+        }
+
+        .prairie-rule .bar-red {
+            width: 56px;
+            height: 4px;
+            background-color: var(--cherokee-red);
+        }
+
+        .prairie-rule .bar-green {
+            flex: 1;
+            height: 2px;
+            background-color: var(--deep-green);
+        }
+
+        .prairie-rule .bar-square {
+            width: 8px;
+            height: 8px;
+            border: 2px solid var(--cherokee-red);
+        }
+
+        /* Geometric Prairie Card */
+        .card {
+            background-color: var(--sand-card);
+            border: 2px solid var(--deep-green);
+            box-shadow: 6px 6px 0 var(--sand-accent);
+            position: relative;
+            padding: 28px 28px 26px;
+        }
+
+        .card::before {
+            content: "";
+            position: absolute;
+            top: 6px;
+            left: 6px;
+            right: 6px;
+            bottom: 6px;
+            border: 1px solid var(--sand-border);
+            pointer-events: none;
+        }
+
+        .card-inner {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Progress Bar */
+        .progress-wrap {
+            margin-bottom: 24px;
+        }
+
+        .progress-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--deep-green);
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 10px;
+            background-color: var(--sand-accent);
+            border: 1px solid var(--deep-green);
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background-color: var(--cherokee-red);
+            transition: width 0.25s ease;
+        }
+
+        /* Question */
+        .question-text {
+            font-size: clamp(1.2rem, 2.4vw, 1.45rem);
+            margin: 0 0 20px 0;
+            color: var(--ink);
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+
+        .option-btn {
+            width: 100%;
+            text-align: left;
+            background-color: #FFFFFF;
+            border: 2px solid var(--sand-border);
+            border-left: 5px solid var(--deep-green);
+            padding: 13px 16px;
+            font-family: inherit;
+            font-size: 0.97rem;
+            line-height: 1.45;
+            color: var(--ink);
+            cursor: pointer;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
+        }
+
+        .option-btn:hover {
+            background-color: #F7F1E5;
+            border-color: var(--deep-green);
+            border-left-color: var(--cherokee-red);
+        }
+
+        .option-btn:focus-visible {
+            outline: 2px solid var(--cherokee-red);
+            outline-offset: 2px;
+        }
+
+        .option-btn.selected {
+            background-color: #F7ECE6;
+            border-color: var(--cherokee-red);
+            border-left: 6px solid var(--cherokee-red);
+            font-weight: 600;
+        }
+
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 24px;
+            height: 24px;
+            flex-shrink: 0;
+            font-size: 0.8rem;
+            font-weight: 700;
+            border: 1.5px solid var(--deep-green);
+            color: var(--deep-green);
+            background-color: var(--sand-card);
+            margin-top: 1px;
+        }
+
+        .option-btn.selected .option-letter {
+            background-color: var(--cherokee-red);
+            border-color: var(--cherokee-red);
+            color: #FFFFFF;
+        }
+
+        /* Action Row */
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-top: 14px;
+            border-top: 2px solid var(--sand-accent);
+        }
+
+        .btn {
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            padding: 11px 22px;
+            border: 2px solid var(--deep-green);
+            cursor: pointer;
+            transition: background-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--cherokee-red);
+            border-color: var(--cherokee-red);
+            color: #FFFFFF;
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            background-color: var(--cherokee-dark);
+            border-color: var(--cherokee-dark);
+        }
+
+        .btn-primary:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--deep-green);
+        }
+
+        .btn-secondary:hover:not(:disabled) {
+            background-color: var(--sand-accent);
+        }
+
+        .btn-secondary:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        /* Results screen */
+        .hidden {
+            display: none;
+        }
+
+        .result-banner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 20px;
+            padding-bottom: 18px;
+            margin-bottom: 18px;
+            border-bottom: 3px solid var(--cherokee-red);
+        }
+
+        .result-emblem {
+            width: 96px;
+            height: 72px;
+            flex-shrink: 0;
+            border: 2px solid var(--deep-green);
+            background-color: var(--warm-tan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 6px;
+        }
+
+        .result-label {
+            margin: 0 0 4px 0;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--cherokee-red);
+        }
+
+        .result-title {
+            margin: 0 0 4px 0;
+            font-size: clamp(1.6rem, 3.2vw, 2.1rem);
+            color: var(--deep-green);
+        }
+
+        .result-meta {
+            margin: 0;
+            font-size: 0.9rem;
+            color: var(--ink-muted);
+            font-weight: 600;
+        }
+
+        .result-description {
+            font-size: 1.03rem;
+            margin: 0 0 22px 0;
+            color: var(--ink);
+        }
+
+        /* Breakdown */
+        .breakdown {
+            background-color: var(--warm-tan);
+            border: 1px solid var(--sand-border);
+            padding: 16px 18px;
+            margin-bottom: 24px;
+        }
+
+        .breakdown h3 {
+            margin: 0 0 12px 0;
+            font-size: 0.92rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+
+        .score-row {
+            display: grid;
+            grid-template-columns: 155px 1fr 40px;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 8px;
+            font-size: 0.88rem;
+        }
+
+        .score-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .score-name {
+            font-weight: 600;
+            color: var(--ink);
+        }
+
+        .score-bar-track {
+            height: 9px;
+            background-color: var(--sand-accent);
+            border: 1px solid var(--sand-border);
+        }
+
+        .score-bar-fill {
+            height: 100%;
+            background-color: var(--moss-green);
+        }
+
+        .score-row.top .score-bar-fill {
+            background-color: var(--cherokee-red);
+        }
+
+        .score-row.top .score-name {
+            color: var(--cherokee-red);
+        }
+
+        .score-val {
+            text-align: right;
+            font-weight: 700;
+            color: var(--deep-green);
+        }
+
+        .result-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            padding-top: 14px;
+            border-top: 2px solid var(--sand-accent);
+        }
+
+        .result-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-size: 0.92rem;
+        }
+
+        .result-links a {
+            color: var(--deep-green);
+            font-weight: 600;
+            text-decoration: none;
+            border-bottom: 2px solid var(--sand-border);
+        }
+
+        .result-links a:hover {
+            color: var(--cherokee-red);
+            border-bottom-color: var(--cherokee-red);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--deep-green);
+            color: #E5D7BE;
+            text-align: center;
+            padding: 16px 20px;
+            font-size: 0.88rem;
+            border-top: 3px solid var(--cherokee-red);
+        }
+
+        @media (max-width: 600px) {
+            .card {
+                padding: 20px 18px;
+                box-shadow: 4px 4px 0 var(--sand-accent);
+            }
+
+            .score-row {
+                grid-template-columns: 125px 1fr 32px;
+                font-size: 0.82rem;
+            }
+
+            .actions {
+                flex-direction: row;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Will Rogers, IS 201 Final Project, December 14, 2026 -->
+    <nav class="topbar" aria-label="Site navigation">
+        <div class="brand">
+            <span class="brand-mark" aria-hidden="true"></span>
+            <span>Prairie School Quiz</span>
+        </div>
+        <div class="nav-links">
+            <a href="scratch.html">Back to Frank Lloyd Wright Page</a>
+            <a href="../index.html">Home (Resume)</a>
+        </div>
+    </nav>
+
+    <main>
+        <header class="quiz-header">
+            <p class="eyebrow">IS 201 Interactive Web App</p>
+            <h1>Which Frank Lloyd Wright Building Are You?</h1>
+            <p class="subtitle">Answer six quick personality questions to see which of Wright's landmark works matches how you think, build, and live.</p>
+            <div class="prairie-rule" aria-hidden="true">
+                <span class="bar-red"></span>
+                <span class="bar-green"></span>
+                <span class="bar-square"></span>
+            </div>
+        </header>
+
+        <section class="card" aria-live="polite">
+            <div class="card-inner">
+                <div class="progress-wrap">
+                    <div class="progress-meta">
+                        <span id="progress-label">Question 1 of 6</span>
+                        <span id="progress-percent">0%</span>
+                    </div>
+                    <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress-bar">
+                        <div class="progress-fill" id="progress-fill"></div>
+                    </div>
+                </div>
+
+                <!-- Question View -->
+                <div id="quiz-view">
+                    <h2 class="question-text" id="question-text"></h2>
+                    <div class="options" id="options-list" role="radiogroup" aria-labelledby="question-text"></div>
+                    <div class="actions">
+                        <button type="button" class="btn btn-secondary" id="prev-btn">Back</button>
+                        <button type="button" class="btn btn-primary" id="next-btn" disabled>Next Question</button>
+                    </div>
+                </div>
+
+                <!-- Results View -->
+                <div id="result-view" class="hidden">
+                    <div class="result-banner">
+                        <div class="result-emblem" id="result-emblem" aria-hidden="true"></div>
+                        <div>
+                            <p class="result-label">Your Architectural Match</p>
+                            <h2 class="result-title" id="result-title"></h2>
+                            <p class="result-meta" id="result-meta"></p>
+                        </div>
+                    </div>
+
+                    <p class="result-description" id="result-description"></p>
+
+                    <div class="breakdown">
+                        <h3>Your Score Breakdown</h3>
+                        <div id="score-breakdown"></div>
+                    </div>
+
+                    <div class="result-actions">
+                        <button type="button" class="btn btn-primary" id="retake-btn">Retake quiz</button>
+                        <div class="result-links">
+                            <a href="scratch.html">Read the Wright Page</a>
+                            <a href="../index.html">View Resume</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>Will Rogers | IS 201 Final Project | &copy; 2026</footer>
+
+    <script>
+        (function () {
+            "use strict";
+
+            var BUILDINGS = {
+                fallingwater: {
+                    name: "Fallingwater",
+                    meta: "Bear Run, Pennsylvania \u00b7 1935\u20131937",
+                    description: "Designed in 1935 for the Kaufmann family, Fallingwater cantilevers bold concrete terraces directly over a waterfall on Bear Run in southwestern Pennsylvania. Finished in 1937 and named part of a UNESCO World Heritage Site in 2019, it captures Wright's ideal of organic architecture growing naturally out of its landscape.",
+                    svg: '<svg viewBox="0 0 84 58" width="80" height="56" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="34" width="62" height="8" fill="#FAF6EE" stroke="#243B31" stroke-width="2"/><rect x="22" y="20" width="52" height="8" fill="#FAF6EE" stroke="#243B31" stroke-width="2"/><rect x="34" y="8" width="16" height="34" fill="#9A2A2A"/><path d="M18 44v10M26 44v10M34 44v10" stroke="#385749" stroke-width="2"/></svg>'
+                },
+                guggenheim: {
+                    name: "Guggenheim Museum",
+                    meta: "New York City \u00b7 Opened 1959",
+                    description: "Opened on October 21, 1959 in New York City, the Solomon R. Guggenheim Museum breaks from traditional boxy galleries with a continuous white concrete spiral ramp rising to a domed skylight. Six months after Wright's death, it became one of the twentieth century's most recognizable landmarks for people who prefer bold movement over convention.",
+                    svg: '<svg viewBox="0 0 84 58" width="80" height="56" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 14h60l-5 11H17l-5-11Z" fill="#FAF6EE" stroke="#243B31" stroke-width="2"/><path d="M17 25h50l-4 10H21l-4-10Z" fill="#E5D7BE" stroke="#243B31" stroke-width="2"/><path d="M21 35h42l-4 10H25l-4-10Z" fill="#FAF6EE" stroke="#243B31" stroke-width="2"/><line x1="22" y1="9" x2="62" y2="9" stroke="#9A2A2A" stroke-width="3"/><line x1="10" y1="49" x2="74" y2="49" stroke="#243B31" stroke-width="2"/></svg>'
+                },
+                taliesin: {
+                    name: "Taliesin West",
+                    meta: "Scottsdale, Arizona \u00b7 Begun 1937",
+                    description: "Begun in 1937 in the foothills of Arizona's McDowell Mountains, Taliesin West served as Wright's winter home, studio, and desert laboratory. He and his apprentices built its low, angular walls from local desert rock, sand, and cement so the compound feels anchored directly to the Sonoran Desert.",
+                    svg: '<svg viewBox="0 0 84 58" width="80" height="56" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="8,44 26,22 76,22 76,44" fill="#E5D7BE" stroke="#243B31" stroke-width="2"/><polygon points="26,22 44,12 72,22" fill="#9A2A2A"/><line x1="6" y1="48" x2="78" y2="48" stroke="#243B31" stroke-width="2.5"/><line x1="32" y1="28" x2="68" y2="28" stroke="#243B31" stroke-width="2"/><line x1="32" y1="36" x2="68" y2="36" stroke="#243B31" stroke-width="2"/></svg>'
+                },
+                robie: {
+                    name: "Robie House",
+                    meta: "Chicago, Illinois \u00b7 1909\u20131910",
+                    description: "Completed in 1910 in Chicago's Hyde Park neighborhood for Frederick C. Robie, the Robie House is widely considered the pinnacle of Wright's Prairie School style. Its sweeping horizontal rooflines, Roman brick walls, and bands of geometric art-glass windows create open, light-filled rooms centered around a welcoming hearth.",
+                    svg: '<svg viewBox="0 0 84 58" width="80" height="56" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="4,24 42,13 80,24" fill="#9A2A2A"/><rect x="16" y="24" width="52" height="10" fill="#FAF6EE" stroke="#243B31" stroke-width="2"/><rect x="10" y="34" width="64" height="12" fill="#E5D7BE" stroke="#243B31" stroke-width="2"/><line x1="20" y1="29" x2="64" y2="29" stroke="#243B31" stroke-width="2"/><line x1="6" y1="49" x2="78" y2="49" stroke="#243B31" stroke-width="2.5"/></svg>'
+                },
+                unity: {
+                    name: "Unity Temple",
+                    meta: "Oak Park, Illinois \u00b7 1905\u20131908",
+                    description: "Completed in 1908 in Oak Park, Illinois for a Unitarian Universalist congregation, Unity Temple was one of the earliest major public buildings constructed from poured-in-place reinforced concrete. Behind its quiet, fortress-like exterior sits a luminous cubic sanctuary lit from above by warm amber stained-glass skylights.",
+                    svg: '<svg viewBox="0 0 84 58" width="80" height="56" fill="none" xmlns="http://www.w3.org/2000/svg"><rect x="14" y="14" width="56" height="34" fill="#E5D7BE" stroke="#243B31" stroke-width="2"/><rect x="10" y="10" width="64" height="5" fill="#243B31"/><rect x="24" y="21" width="36" height="12" fill="#FAF6EE" stroke="#9A2A2A" stroke-width="2"/><line x1="36" y1="21" x2="36" y2="33" stroke="#9A2A2A" stroke-width="1.5"/><line x1="48" y1="21" x2="48" y2="33" stroke="#9A2A2A" stroke-width="1.5"/><line x1="10" y1="48" x2="74" y2="48" stroke="#243B31" stroke-width="2.5"/></svg>'
+                }
+            };
+
+            var QUESTIONS = [
+                {
+                    prompt: "1. What does your ideal Saturday morning look like?",
+                    options: [
+                        { text: "Coffee on a deck surrounded by trees and the sound of running water.", building: "fallingwater" },
+                        { text: "Wandering through a bustling city museum or design exhibit.", building: "guggenheim" },
+                        { text: "Heading out early into wide-open desert trails under bright sun.", building: "taliesin" },
+                        { text: "Cooking a big breakfast and hosting friends in a warm, open living room.", building: "robie" },
+                        { text: "A quiet hour of reading, journaling, and uninterrupted reflection.", building: "unity" }
+                    ]
+                },
+                {
+                    prompt: "2. When you tackle a difficult project, what is your instinct?",
+                    options: [
+                        { text: "Throw out the old template and invent a totally unexpected shape for it.", building: "guggenheim" },
+                        { text: "Prototype with whatever raw materials are around until it works in the real world.", building: "taliesin" },
+                        { text: "Bring everyone around one table and make the whole system flow cleanly.", building: "robie" },
+                        { text: "Strip away noise and focus deeply on the core structure that matters.", building: "unity" },
+                        { text: "Study the surrounding constraints closely and turn the hardest one into the centerpiece.", building: "fallingwater" }
+                    ]
+                },
+                {
+                    prompt: "3. Which building material feels most like you?",
+                    options: [
+                        { text: "Rugged local stone set in desert sand and sun-baked timber.", building: "taliesin" },
+                        { text: "Long, warm Roman brick paired with crisp oak trim and leaded glass.", building: "robie" },
+                        { text: "Honest, solid poured concrete illuminated by warm amber glass.", building: "unity" },
+                        { text: "Layered sandstone ledges and bold cantilevered concrete.", building: "fallingwater" },
+                        { text: "Smooth, sculptural white plaster curving smoothly toward the sky.", building: "guggenheim" }
+                    ]
+                },
+                {
+                    prompt: "4. What do you notice first when you walk into a great space?",
+                    options: [
+                        { text: "How effortlessly the rooms open into one another around a central hearth.", building: "robie" },
+                        { text: "Calm symmetry, clean acoustics, and daylight pouring down from above.", building: "unity" },
+                        { text: "How seamlessly the indoors blends into the trees, rock, and sky outside.", building: "fallingwater" },
+                        { text: "Dramatic curves and a layout that pulls your eyes continuously upward.", building: "guggenheim" },
+                        { text: "Handmade details, dramatic shadows, and a sense that people actively create here.", building: "taliesin" }
+                    ]
+                },
+                {
+                    prompt: "5. What role do you naturally take in a group?",
+                    options: [
+                        { text: "The calm anchor who keeps discussions thoughtful, grounded, and purposeful.", building: "unity" },
+                        { text: "The visionary who spots beauty where others only see an impossible obstacle.", building: "fallingwater" },
+                        { text: "The bold original who pitches the unforgettable idea nobody else considered.", building: "guggenheim" },
+                        { text: "The hands-on builder who gets a small crew experimenting together.", building: "taliesin" },
+                        { text: "The gracious host who makes every person feel welcome and at home.", building: "robie" }
+                    ]
+                },
+                {
+                    prompt: "6. If you could build a retreat anywhere, where would you place it?",
+                    options: [
+                        { text: "Right over a wooded mountain stream where nature is impossible to ignore.", building: "fallingwater" },
+                        { text: "Along a famous metropolitan avenue where art and culture intersect.", building: "guggenheim" },
+                        { text: "In rocky desert foothills with sweeping horizon views at sunset.", building: "taliesin" },
+                        { text: "On a tree-lined neighborhood street designed for gathering and conversation.", building: "robie" },
+                        { text: "On a lively town corner, shielded inside as a peaceful sanctuary.", building: "unity" }
+                    ]
+                }
+            ];
+
+            var LETTERS = ["A", "B", "C", "D", "E"];
+            var BUILDING_ORDER = ["fallingwater", "guggenheim", "taliesin", "robie", "unity"];
+
+            var currentIndex = 0;
+            var answers = new Array(QUESTIONS.length).fill(null);
+
+            var quizView = document.getElementById("quiz-view");
+            var resultView = document.getElementById("result-view");
+            var questionText = document.getElementById("question-text");
+            var optionsList = document.getElementById("options-list");
+            var prevBtn = document.getElementById("prev-btn");
+            var nextBtn = document.getElementById("next-btn");
+            var retakeBtn = document.getElementById("retake-btn");
+            var progressLabel = document.getElementById("progress-label");
+            var progressPercent = document.getElementById("progress-percent");
+            var progressBar = document.getElementById("progress-bar");
+            var progressFill = document.getElementById("progress-fill");
+
+            var resultEmblem = document.getElementById("result-emblem");
+            var resultTitle = document.getElementById("result-title");
+            var resultMeta = document.getElementById("result-meta");
+            var resultDescription = document.getElementById("result-description");
+            var scoreBreakdown = document.getElementById("score-breakdown");
+
+            function updateProgress(isComplete) {
+                var answeredCount = answers.filter(function (a) { return a !== null; }).length;
+                var pct = isComplete ? 100 : Math.round((answeredCount / QUESTIONS.length) * 100);
+                progressLabel.textContent = isComplete
+                    ? "Quiz Complete"
+                    : "Question " + (currentIndex + 1) + " of " + QUESTIONS.length;
+                progressPercent.textContent = pct + "%";
+                progressBar.setAttribute("aria-valuenow", String(pct));
+                progressFill.style.width = pct + "%";
+            }
+
+            function renderQuestion() {
+                var q = QUESTIONS[currentIndex];
+                questionText.textContent = q.prompt;
+                optionsList.innerHTML = "";
+
+                q.options.forEach(function (opt, idx) {
+                    var btn = document.createElement("button");
+                    btn.type = "button";
+                    btn.className = "option-btn" + (answers[currentIndex] === idx ? " selected" : "");
+                    btn.setAttribute("role", "radio");
+                    btn.setAttribute("aria-checked", answers[currentIndex] === idx ? "true" : "false");
+
+                    var badge = document.createElement("span");
+                    badge.className = "option-letter";
+                    badge.textContent = LETTERS[idx];
+
+                    var label = document.createElement("span");
+                    label.textContent = opt.text;
+
+                    btn.appendChild(badge);
+                    btn.appendChild(label);
+
+                    btn.addEventListener("click", function () {
+                        answers[currentIndex] = idx;
+                        renderQuestion();
+                    });
+
+                    optionsList.appendChild(btn);
+                });
+
+                prevBtn.disabled = currentIndex === 0;
+                nextBtn.disabled = answers[currentIndex] === null;
+                nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "See My Building" : "Next Question";
+                updateProgress(false);
+            }
+
+            function calculateScores() {
+                var scores = {};
+                BUILDING_ORDER.forEach(function (key) {
+                    scores[key] = 0;
+                });
+
+                answers.forEach(function (optIdx, qIdx) {
+                    if (optIdx !== null) {
+                        var bKey = QUESTIONS[qIdx].options[optIdx].building;
+                        scores[bKey] += 1;
+                    }
+                });
+
+                return scores;
+            }
+
+            function showResults() {
+                var scores = calculateScores();
+                var winnerKey = BUILDING_ORDER[0];
+                var bestScore = -1;
+
+                BUILDING_ORDER.forEach(function (key) {
+                    if (scores[key] > bestScore) {
+                        bestScore = scores[key];
+                        winnerKey = key;
+                    }
+                });
+
+                var winner = BUILDINGS[winnerKey];
+                resultEmblem.innerHTML = winner.svg;
+                resultTitle.textContent = winner.name;
+                resultMeta.textContent = winner.meta;
+                resultDescription.textContent = winner.description;
+
+                var sortedKeys = BUILDING_ORDER.slice().sort(function (a, b) {
+                    return scores[b] - scores[a];
+                });
+
+                scoreBreakdown.innerHTML = "";
+                sortedKeys.forEach(function (key) {
+                    var row = document.createElement("div");
+                    row.className = "score-row" + (key === winnerKey ? " top" : "");
+
+                    var nameEl = document.createElement("span");
+                    nameEl.className = "score-name";
+                    nameEl.textContent = BUILDINGS[key].name;
+
+                    var track = document.createElement("div");
+                    track.className = "score-bar-track";
+
+                    var fill = document.createElement("div");
+                    fill.className = "score-bar-fill";
+                    fill.style.width = Math.round((scores[key] / QUESTIONS.length) * 100) + "%";
+                    track.appendChild(fill);
+
+                    var val = document.createElement("span");
+                    val.className = "score-val";
+                    val.textContent = scores[key] + "/" + QUESTIONS.length;
+
+                    row.appendChild(nameEl);
+                    row.appendChild(track);
+                    row.appendChild(val);
+                    scoreBreakdown.appendChild(row);
+                });
+
+                quizView.classList.add("hidden");
+                resultView.classList.remove("hidden");
+                updateProgress(true);
+            }
+
+            prevBtn.addEventListener("click", function () {
+                if (currentIndex > 0) {
+                    currentIndex -= 1;
+                    renderQuestion();
+                }
+            });
+
+            nextBtn.addEventListener("click", function () {
+                if (answers[currentIndex] === null) {
+                    return;
+                }
+                if (currentIndex < QUESTIONS.length - 1) {
+                    currentIndex += 1;
+                    renderQuestion();
+                } else {
+                    showResults();
+                }
+            });
+
+            retakeBtn.addEventListener("click", function () {
+                currentIndex = 0;
+                answers = new Array(QUESTIONS.length).fill(null);
+                resultView.classList.add("hidden");
+                quizView.classList.remove("hidden");
+                renderQuestion();
+            });
+
+            renderQuestion();
+        })();
+    </script>
+</body>
+</html>
