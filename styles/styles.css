@@ -1,0 +1,61 @@
+/* Will Rogers, IS 201 Section 001, December 3, 2026 */
+
+/* Page-wide defaults: sans-serif font, smaller size, gray text, light yellow background */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    color: #555555;
+    background-color: #ffffcc;
+}
+
+/* List items: smaller, italic, and NOT bold (so sub-bullets stay normal) */
+li {
+    font-size: 14px;
+    font-style: italic;
+    font-weight: normal;
+}
+
+/* Links: maroon, no underline until hovered, blue once visited */
+a {
+    color: maroon;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+    /* font-weight: bold; */
+    /* font-size: 18px; */
+}
+
+a:visited {
+    color: blue;
+}
+
+/* Custom styles (classes) */
+.bold { font-weight: bold; }
+
+.resume-list-heading {
+    font-weight: bold;
+    font-style: normal;
+}
+
+.justify { text-align: justify; }
+
+/* Background image only for the home page (path starts from this file's folder) */
+.home-bg {
+    background-image: url('../images/home-background.jpg');
+    background-position: top right;
+    /* background-repeat: repeat-x; */
+}
+
+/* Box model demo: border, padding, margin */
+.box1 {
+    border-width: 1px;
+    border-style: solid;
+    border-color: gray;
+    /* border can combine all three: border: 1px solid red; */
+}
+
+.box2 { padding: 5px; }
+
+.box3 { margin: 50px; }

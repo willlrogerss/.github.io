@@ -1,0 +1,64 @@
+/* Will Rogers, IS 201 Section 001, December 3, 2026 */
+
+body {
+    background: #ffffff;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+/* Shared by every div */
+.common {
+    /* background-color: #cccccc; */
+    border: 2px solid white;
+    position: absolute;
+}
+
+.header {
+    top: 5px;
+    left: 5px;
+    right: 5px;
+    height: 100px;
+    z-index: 2;
+    border-bottom: 1px solid #555555;
+}
+
+.left-menu {
+    top: 114px;
+    left: 5px;
+    width: 100px;
+    bottom: 39px;
+    z-index: 1;
+    padding-top: 40px;
+    border-right: 1px solid #555555;
+}
+
+.main-body {
+    top: 114px;
+    left: 114px;
+    right: 114px;
+    bottom: 39px;
+    padding-right: 5px;
+}
+
+.right-menu {
+    top: 114px;
+    right: 5px;
+    width: 100px;
+    bottom: 39px;
+    padding-left: 5px;
+    border-left: 1px solid #555555;
+}
+
+.footer {
+    position: fixed;
+    bottom: 5px;
+    left: 5px;
+    right: 5px;
+    height: 25px;
+    font-size: 8px;
+    color: #999999;
+    text-align: center;
+    padding-top: 15px;
+}
+
+/* Top links float to the right inside the header */
+.sub-header { float: right; }
