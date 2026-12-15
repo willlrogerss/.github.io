@@ -6,16 +6,16 @@
     <title>Which Frank Lloyd Wright Building Are You? | Will Rogers</title>
     <style>
         :root {
-            --cherokee-red: #9A2A2A;
-            --cherokee-dark: #7A1F1F;
-            --deep-green: #243B31;
-            --moss-green: #385749;
-            --warm-tan: #F3ECE0;
-            --sand-card: #FAF6EE;
-            --sand-border: #CBB795;
-            --sand-accent: #E5D7BE;
-            --ink: #231F1B;
-            --ink-muted: #5A5248;
+            --cherokee-red: #bd5d38;
+            --cherokee-dark: #a04e2f;
+            --deep-green: #343a40;
+            --moss-green: #495057;
+            --warm-tan: #f8f9fa;
+            --sand-card: #ffffff;
+            --sand-border: #dee2e6;
+            --sand-accent: #e9ecef;
+            --ink: #212529;
+            --ink-muted: #6c757d;
         }
 
         * {
@@ -590,6 +590,12 @@
             "use strict";
 
             var BUILDINGS = {
+                hollyhock: {
+                    name: "Hollyhock House",
+                    meta: "Los Angeles, California \u00b7 1919\u20131921",
+                    description: "WRITE YOUR 2 SENTENCES",
+                    svg: '<svg viewBox="0 0 84 58" width="80" height="56" fill="none" xmlns="http://www.w3.org/2000/svg"><polygon points="10,22 18,12 66,12 74,22" fill="#E5D7BE" stroke="#243B31" stroke-width="2"/><rect x="14" y="22" width="56" height="24" fill="#FAF6EE" stroke="#243B31" stroke-width="2"/><rect x="34" y="30" width="16" height="16" fill="#E5D7BE" stroke="#243B31" stroke-width="2"/><polygon points="24,14 27,17 24,20 21,17" fill="#9A2A2A"/><polygon points="42,14 45,17 42,20 39,17" fill="#9A2A2A"/><polygon points="60,14 63,17 60,20 57,17" fill="#9A2A2A"/><line x1="6" y1="49" x2="78" y2="49" stroke="#243B31" stroke-width="2.5"/></svg>'
+                },
                 fallingwater: {
                     name: "Fallingwater",
                     meta: "Bear Run, Pennsylvania \u00b7 1935\u20131937",
@@ -624,13 +630,14 @@
 
             var QUESTIONS = [
                 {
-                    prompt: "1. What does your ideal Saturday morning look like?",
+                    prompt: "1. What does your ideal Sunday Afternoon look like?",
                     options: [
-                        { text: "Coffee on a deck surrounded by trees and the sound of running water.", building: "fallingwater" },
-                        { text: "Wandering through a bustling city museum or design exhibit.", building: "guggenheim" },
-                        { text: "Heading out early into wide-open desert trails under bright sun.", building: "taliesin" },
-                        { text: "Cooking a big breakfast and hosting friends in a warm, open living room.", building: "robie" },
-                        { text: "A quiet hour of reading, journaling, and uninterrupted reflection.", building: "unity" }
+                        { text: "Herbal tea and a book on a porch surrounded by trees and the sound of a nearby creek.", building: "fallingwater" },
+                        { text: "Exploring a busy city art gallery or design event.", building: "guggenheim" },
+                        { text: "A pre-dusk stroll on wide-open desert trails.", building: "taliesin" },
+                        { text: "Preparing a big dinner and hosting friends in a comfortable, spacious living room.", building: "robie" },
+                        { text: "Peaceful time reading, journaling, and reflection free of distractions.", building: "unity" },
+                        { text: "Hosting a backyard play or poetry night for your most creative friends.", building: "hollyhock" }
                     ]
                 },
                 {
@@ -640,7 +647,8 @@
                         { text: "Prototype with whatever raw materials are around until it works in the real world.", building: "taliesin" },
                         { text: "Bring everyone around one table and make the whole system flow cleanly.", building: "robie" },
                         { text: "Strip away noise and focus deeply on the core structure that matters.", building: "unity" },
-                        { text: "Study the surrounding constraints closely and turn the hardest one into the centerpiece.", building: "fallingwater" }
+                        { text: "Study the surrounding constraints closely and turn the hardest one into the centerpiece.", building: "fallingwater" },
+                        { text: "Turn it into a stage: give it a bold theme and a little drama.", building: "hollyhock" }
                     ]
                 },
                 {
@@ -650,17 +658,19 @@
                         { text: "Long, warm Roman brick paired with crisp oak trim and leaded glass.", building: "robie" },
                         { text: "Honest, solid poured concrete illuminated by warm amber glass.", building: "unity" },
                         { text: "Layered sandstone ledges and bold cantilevered concrete.", building: "fallingwater" },
-                        { text: "Smooth, sculptural white plaster curving smoothly toward the sky.", building: "guggenheim" }
+                        { text: "Smooth, sculptural white plaster curving smoothly toward the sky.", building: "guggenheim" },
+                        { text: "Earthy cast concrete stamped with a repeating flower pattern.", building: "hollyhock" }
                     ]
                 },
                 {
-                    prompt: "4. What do you notice first when you walk into a great space?",
+                    prompt: "4. What do you appreciate most when you enter a beautiful home or space?",
                     options: [
-                        { text: "How effortlessly the rooms open into one another around a central hearth.", building: "robie" },
-                        { text: "Calm symmetry, clean acoustics, and daylight pouring down from above.", building: "unity" },
-                        { text: "How seamlessly the indoors blends into the trees, rock, and sky outside.", building: "fallingwater" },
-                        { text: "Dramatic curves and a layout that pulls your eyes continuously upward.", building: "guggenheim" },
-                        { text: "Handmade details, dramatic shadows, and a sense that people actively create here.", building: "taliesin" }
+                        { text: "Effortless interaction between rooms designed around a central fireplace.", building: "robie" },
+                        { text: "Symmetry, clean acoustics, and large skylights allowing natural light from above.", building: "unity" },
+                        { text: "Seamless blending from the home itself and its natural surroundings of trees, rocks, and sky.", building: "fallingwater" },
+                        { text: "Exaggerated curves and a design that naturally pulls your gaze upward.", building: "guggenheim" },
+                        { text: "Artisanal details, dramatic light, and feeling of a productive creative space.", building: "taliesin" },
+                        { text: "One signature motif repeated everywhere, from the columns to the furniture.", building: "hollyhock" }
                     ]
                 },
                 {
@@ -670,7 +680,8 @@
                         { text: "The visionary who spots beauty where others only see an impossible obstacle.", building: "fallingwater" },
                         { text: "The bold original who pitches the unforgettable idea nobody else considered.", building: "guggenheim" },
                         { text: "The hands-on builder who gets a small crew experimenting together.", building: "taliesin" },
-                        { text: "The gracious host who makes every person feel welcome and at home.", building: "robie" }
+                        { text: "The gracious host who makes every person feel welcome and at home.", building: "robie" },
+                        { text: "The patron who rallies the artists and makes the creative vision happen.", building: "hollyhock" }
                     ]
                 },
                 {
@@ -680,13 +691,14 @@
                         { text: "Along a famous metropolitan avenue where art and culture intersect.", building: "guggenheim" },
                         { text: "In rocky desert foothills with sweeping horizon views at sunset.", building: "taliesin" },
                         { text: "On a tree-lined neighborhood street designed for gathering and conversation.", building: "robie" },
-                        { text: "On a lively town corner, shielded inside as a peaceful sanctuary.", building: "unity" }
+                        { text: "On a lively town corner, shielded inside as a peaceful sanctuary.", building: "unity" },
+                        { text: "On a sunny hilltop above Hollywood with terraces for outdoor performances.", building: "hollyhock" }
                     ]
                 }
             ];
 
-            var LETTERS = ["A", "B", "C", "D", "E"];
-            var BUILDING_ORDER = ["fallingwater", "guggenheim", "taliesin", "robie", "unity"];
+            var LETTERS = ["A", "B", "C", "D", "E", "F"];
+            var BUILDING_ORDER = ["fallingwater", "guggenheim", "taliesin", "robie", "unity", "hollyhock"];
 
             var currentIndex = 0;
             var answers = new Array(QUESTIONS.length).fill(null);
